@@ -39,6 +39,13 @@ jobs:
       - name: Build and test service
         working-directory: ./${{ matrix.service }}
         run: mvn -B clean verify
-
-  
+   
+      - name: SonarQube Analysis
+        working-directory: ./${{ matrix.service }}
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: |
+          mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+            -Dsonar.projectKey=${{ secrets.SONAR_PROJECT_KEY }} \
+            -Dsonar.organization=${{ secrets.SONAR_ORGANIZATION }}
   
