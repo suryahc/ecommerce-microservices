@@ -1,0 +1,3 @@
+package com.shop.paymentservice;
+import org.springframework.data.jpa.repository.JpaRepository;
+public interface PaymentRepository extends JpaRepository<Payment,Long> {}
