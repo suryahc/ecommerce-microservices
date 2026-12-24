@@ -4,13 +4,6 @@ A runnable learning starter containing four independently deployable services an
 
 ## Services
 
-| Service | Port | Database |
-|---|---:|---|
-| API Gateway | 8080 | — |
-| User Service | 8081 | users_db |
-| Product Service | 8082 | products_db |
-| Order Service | 8083 | orders_db |
-| Payment Service | 8084 | payments_db |
 
 ## Prerequisites
 - Java 17+
