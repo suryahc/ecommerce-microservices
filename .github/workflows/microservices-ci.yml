@@ -47,6 +47,12 @@ jobs:
             -Dsonar.projectKey=${{ secrets.SONAR_PROJECT_KEY }} \
             -Dsonar.organization=${{ secrets.SONAR_ORGANIZATION }}
 
+      - name: Check current branch
+        run: |
+          echo "Event: $GITHUB_EVENT_NAME"
+          echo "Branch: $GITHUB_REF_NAME"
+          echo "Ref: $GITHUB_REF"
+
       - name: SonarQube Analysis
         working-directory: ./${{ matrix.service }}
         run: |
