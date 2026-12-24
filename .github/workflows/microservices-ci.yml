@@ -38,28 +38,15 @@ jobs:
         working-directory: ./${{ matrix.service }}
         run: mvn -B clean verify
    
-      - name: SonarQube Analysis
+      
+      - name: SonarQube Analysis and Quality Gate
         working-directory: ./${{ matrix.service }}
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         run: |
-          mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+          mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar \
             -Dsonar.projectKey=${{ secrets.SONAR_PROJECT_KEY }} \
-            -Dsonar.organization=${{ secrets.SONAR_ORGANIZATION }}
-
-      - name: Check current branch
-        run: |
-          echo "Event: $GITHUB_EVENT_NAME"
-          echo "Branch: $GITHUB_REF_NAME"
-          echo "Ref: $GITHUB_REF"
-
-      - name: SonarQube Analysis
-        working-directory: ./${{ matrix.service }}
-        run: |
-            mvn -B clean verify \
-            org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar \
-            -Dsonar.organization=${{secrets.SONAR_ORGANIZATION}} \
+            -Dsonar.organization=${{ secrets.SONAR_ORGANIZATION }} \
             -Dsonar.qualitygate.wait=true
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+
   
