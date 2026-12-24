@@ -49,4 +49,8 @@ jobs:
             -Dsonar.organization=${{ secrets.SONAR_ORGANIZATION }} \
          
 
-  
+      - name: Build Docker Image
+        run: |
+          docker build \
+            -t ${{ matrix.service }}:${{ github.sha }} \
+            ./${{ matrix.service }}
