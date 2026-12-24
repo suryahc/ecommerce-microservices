@@ -52,5 +52,6 @@ jobs:
       - name: Build Docker Image
         run: |
           docker build \
+            -f ${{ matrix.service }}/Dockerfile \
             -t ${{ matrix.service }}:${{ github.sha }} \
-            ./${{ matrix.service }}
+            .
