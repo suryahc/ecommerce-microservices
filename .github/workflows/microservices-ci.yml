@@ -54,6 +54,7 @@ jobs:
         run: |
             mvn -B clean verify \
             org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar \
+            -Dsonar.organization=${{secrets.SONAR_ORGANIZATION}} \
             -Dsonar.qualitygate.wait=true
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
