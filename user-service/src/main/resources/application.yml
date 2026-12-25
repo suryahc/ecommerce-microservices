@@ -4,7 +4,7 @@ spring:
   application:
     name: user-service
   datasource:
-    url: ${DB_URL:jdbc:mysql://localhost:3306/users_db?createDatabaseIfNotExist=true}
+    url: ${DB_URL:jdbc:mysql://mysql-dev:3306/users_db?createDatabaseIfNotExist=true}
     username: ${DB_USERNAME:root}
     password: ${DB_PASSWORD:577228}
   jpa:
