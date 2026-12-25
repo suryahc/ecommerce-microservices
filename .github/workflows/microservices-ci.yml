@@ -58,10 +58,10 @@ jobs:
 
       - name: Build Docker Image
         run: |
-          docker build \
-            -f ${{ matrix.service }}/Dockerfile \
-            -t ${{ secrets.DOCKERHUB_USERNAME }}/${{ matrix.service }}:${{ github.sha }} \
-            .
+          docker build --no-cache \
+          -f ${{ matrix.service }}/Dockerfile \
+          -t ${{ secrets.DOCKERHUB_USERNAME }}/${{ matrix.service }}:${{ github.sha }} \
+          .
       - name: Push Docker Image
         run: |
           docker push \
